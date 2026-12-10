@@ -1,17 +1,18 @@
 # allmight-video
 
-A portable Codex skill for reviewing video with timestamped visual evidence, transcript text, and SRT subtitles. It handles local files and public YouTube, Vimeo, and Loom links. The package includes its own runtime; it does not require the separate `watch` skill.
+A portable Agent Skills format skill for reviewing video with timestamped visual evidence, transcript text, and SRT subtitles. It handles local files and public YouTube, Vimeo, and Loom links. The package includes its own runtime; it does not require the separate `watch` skill.
 
 ## Install
 
-Copy the `allmight-video` directory into a Codex skills directory, for example:
+Install it for one or more supported agents with the universal skills CLI:
 
-```sh
-mkdir -p "$HOME/.agents/skills"
-cp -R allmight-video "$HOME/.agents/skills/allmight-video"
+```bash
+npx skills add strontiumg/allmight-video
 ```
 
-Then invoke `$allmight-video` in Codex. The skill uses Python 3.10+, `ffmpeg`, `ffprobe`, and `yt-dlp`. Run `scripts/setup.py --json` for a preflight. Optional local WhisperX transcription has a separate setup and model download.
+Choose the target agents when prompted. For a shared install, use the CLI's global option (`npx skills add strontiumg/allmight-video -g`) and select the agents to configure. Alternatively, copy the `allmight-video` directory into an agent's documented skills directory; `~/.agents/skills/allmight-video` is the shared path used by several agents. Restart or reload the host if it does not discover new skills automatically.
+
+Use the agent's normal skill invocation or ask it to use `allmight-video`. The skill requires an agent with local shell/Python execution, file reading, and image viewing. Commands in `SKILL.md` use a POSIX shell; Windows users need a compatible shell such as WSL or Git Bash. It uses Python 3.10+, `ffmpeg`, `ffprobe`, and `yt-dlp`. Run `scripts/setup.py --json` for a preflight. Optional local WhisperX transcription has a separate setup and model download.
 
 ## Use
 

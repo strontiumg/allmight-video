@@ -2,12 +2,13 @@
 name: allmight-video
 description: Inspect a local video or supported public video URL, correlate sampled frames with speech, and create a timestamped transcript, SRT subtitles, and scene notes. Use when asked to watch, review, summarize, transcribe, subtitle, or find moments in a video.
 license: MIT
-allowed-tools: Bash, Read
 metadata:
   version: "1.0.0"
 ---
 
 # allmight-video
+
+This is an Agent Skills format skill. It can run in any compatible agent that can read skill files, run local shell/Python commands, and inspect the generated images. Use the host's equivalent file-reading and image-viewing tools; the command examples below use a POSIX shell. If the host cannot inspect images or run local commands, explain the limitation and do not claim to have viewed or processed the video.
 
 Turn a video into evidence the agent can inspect: sampled source-timed frames, a transcript with its source identified, and synchronized SRT cues. The package is self-contained and does not depend on another skill.
 
